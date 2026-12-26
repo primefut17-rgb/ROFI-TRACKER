@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --prs-bg: #09090B;
+    --prs-surface: #131316;
+    --prs-surface-deep: #0D0D0F;
+    --prs-surface-elevated: #1B1B1F;
+    --prs-border: rgba(255, 255, 255, 0.08);
+    --prs-border-strong: rgba(255, 255, 255, 0.16);
+    --prs-accent: #FFFFFF;
+    --prs-accent-hover: #E4E4E7;
+    --prs-text: #FAFAFA;
+    --prs-text-muted: #A1A1AA;
+    --prs-text-dim: #71717A;
+  }
+
+  html {
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background-color: var(--prs-bg);
+    color: var(--prs-text);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom sleek horizontal scrollbar hide for ticker */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle monochrome scrollbar for main content */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0D0D0F;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
+
+/* Official ROFI PlayStyle Diamond Icons & Animations */
+@keyframes ps-plus-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.35));
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 11px rgba(251, 191, 36, 0.72));
+    transform: translateY(-1px) scale(1.03);
+  }
+}
+
+@keyframes ps-base-pop {
+  0% {
+    transform: scale(0.88);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.ps-diamond-base {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
+  animation: ps-base-pop 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ps-diamond-base:hover {
+  transform: translateY(-2px) scale(1.09);
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.38));
+}
+
+.ps-diamond-plus {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
+  animation: ps-plus-glow 2.8s ease-in-out infinite;
+}
+
+.ps-diamond-plus:hover {
+  transform: translateY(-2px) scale(1.12);
+  filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.85));
+}
+
+.ps-glyph {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ps-diamond-base:hover .ps-glyph,
+.ps-diamond-plus:hover .ps-glyph {
+  transform: scale(1.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-diamond-base,
+  .ps-diamond-plus,
+  .ps-glyph,
+  .loader-fade-up,
+  .loader-bar-shimmer {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ROFITracker Loading Screen */
+@keyframes loader-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loader-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+.loader-fade-up {
+  animation: loader-fade-up 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.loader-bar-fill {
+  transition: transform 80ms linear;
+  will-change: transform;
+}
+
+.loader-bar-shimmer {
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  animation: loader-shimmer 1.4s ease-in-out infinite;
+  will-change: transform;
+}
